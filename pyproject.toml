@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling>=1.21.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "indicator-lookup"
+version = "0.1.0"
+description = "GUI tool to query VirusTotal for hashes, URLs, domains, and IPs and export CSV results"
+authors = [{ name = "Owner" }]
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "requests>=2.32.3",
+  "pydantic>=2.7.0",
+  "python-dotenv>=1.0.1",
+]
+
+[project.optional-dependencies]
+ dev = [
+   "black>=24.4.2",
+   "ruff>=0.6.0",
+   "mypy>=1.10.0",
+   "bandit>=1.7.9",
+   "pytest>=8.2.0",
+ ]
+
+[tool.black]
+line-length = 100
+target-version = ["py39", "py310", "py311", "py312"]
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I", "UP", "B", "C4", "SIM", "S", "N", "ANN", "D"]
+ignore = ["D100", "D104", "D107"]
+
+[tool.mypy]
+python_version = "3.9"
+strict = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_unreachable = true
+
+[tool.bandit]
+targets = ["src/"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[project.scripts]
+indicator-lookup = "indicator_lookup.__main__:main"
+indicator-lookup-tests = "indicator_lookup.__main__:run_tests_cli"
